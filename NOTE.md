@@ -16,12 +16,12 @@ These 8 numbers are fed into a tiny logistic regression (8 weights + 1 bias,
 fit with plain gradient descent — no PyTorch/TensorFlow). The whole model is
 a 1 KB JSON file.
 
-**Accuracy.** [[FILL IN: the held-out accuracy printed by train.py, e.g.
-"96.0% on a held-out 20% split of my own 100 photos"]]
+**Accuracy.** `train.py` prints a 5-fold cross-validated accuracy on the training
+photos; those photos are not part of this repo, so no held-out number is quoted
+here.
 
-**Latency.** ~100 ms/image on [[YOUR DEVICE, e.g. "a laptop CPU, M-series
-Mac / Intel i7"]]. Most of the time is the FFT; this would drop further with
-a smaller resize (e.g. 256×256 instead of 512×512).
+**Latency.** ~100 ms/image on a laptop CPU. Most of the time is the FFT; this
+would drop further with a smaller resize (e.g. 256x256 instead of 512x512).
 
 **Cost per image.** On-device: effectively free (no network call, no GPU,
 runs in pure NumPy). If run server-side on a cheap CPU instance, the cost is
